@@ -1,7 +1,7 @@
 /* ============================================================================
  *  义乌市海麦进出口有限公司 — 主页配置文件
  *  ---------------------------------------------------------------------------
- *  ★ 这是全站唯一需要修改的文件。改完保存，刷新浏览器即可生效。
+ *  ★ 这是全站唯一需要修改内容的文件。改完保存，刷新浏览器即可生效。
  *  ★ 所有文本字段均支持简单的 HTML 标签，例如：
  *      '这是 <strong>加粗</strong> 文本'，'这是 <em class="quote-mark">引用</em>'
  *  ★ 修改规则：
@@ -20,9 +20,9 @@ window.SITE_CONFIG = {
     nameEn: 'YIWU HAIMAI IMPORT & EXPORT CO., LTD.',  // 英文名
     logo: 'logo.png',                       // logo 路径（文件名含空格请写成 %20）
     favicon: 'logo.png',                    // 浏览器标签页小图标
-    slogan: '让世界乐享中国制造，让年轻人有一个创业平台', // 公司使命
-    description: '义乌市海麦进出口有限公司是鑫美丞集团旗下子公司，专注海外仓本土店铺运营，在菲律宾、马来西亚、印尼、泰国、哈萨克斯坦设立海外仓与直播基地。',
-    keywords: '义乌海麦,海麦进出口,海外仓,跨境电商,本土店铺运营,鑫美丞集团,创业孵化'
+    slogan: '让世界乐享中国智造',            // 公司使命
+    description: '义乌市海麦进出口有限公司成立于2020年，主营跨境电商本土化运营，依托中国供应链，服务中国品牌出海与自有品牌经营，业务覆盖东南亚、中亚、俄语区及全球市场。',
+    keywords: '义乌海麦,海麦进出口,跨境电商,本土化运营,海外仓,品牌出海,中国智造'
   },
 
 
@@ -42,26 +42,26 @@ window.SITE_CONFIG = {
     /* 导航栏右侧的主题切换按钮 */
     toggleButton: { show: true },
 
-    /* ---- 亮色主题配色（颜色可用 #xxxxxx 或 rgba()） ---- */
+    /* ---- 亮色主题配色 ---- */
     light: {
-      green:      '#0f9d6e',   // 主色：生命绿（按钮、数字、图标）
-      greenDeep:  '#0b6b4c',   // 深绿（渐变末端）
-      greenLight: '#3ec48d',   // 浅绿（渐变起点、高亮）
-      blue:       '#1a6fa8',   // 辅色：科技蓝
-      blueDeep:   '#0f4a73',   // 深蓝
-      gold:       '#c9a227',   // 强调色：品质金（按钮、标签）
-      goldLight:  '#e5c465',   // 浅金
-      goldDeep:   '#8a6a10',   // 深金（白底上的金色文字，保证可读）
-      bg:         '#ffffff',   // 页面背景
-      bgTint:     '#f4faf7',   // 浅色区块背景
-      card:       '#ffffff',   // 卡片背景
-      ink:        '#0d2b22',   // 标题文字色
-      text:       '#4a6058',   // 正文文字色
-      muted:      '#7d918a',   // 次要/辅助文字色
-      line:       '#e2ece8'    // 分隔线、卡片边框
+      green:      '#0f9d6e',
+      greenDeep:  '#0b6b4c',
+      greenLight: '#3ec48d',
+      blue:       '#1a6fa8',
+      blueDeep:   '#0f4a73',
+      gold:       '#c9a227',
+      goldLight:  '#e5c465',
+      goldDeep:   '#8a6a10',
+      bg:         '#ffffff',
+      bgTint:     '#f4faf7',
+      card:       '#ffffff',
+      ink:        '#0d2b22',
+      text:       '#4a6058',
+      muted:      '#7d918a',
+      line:       '#e2ece8'
     },
 
-    /* ---- 暗色主题配色（暗底上品牌色整体提亮） ---- */
+    /* ---- 暗色主题配色 ---- */
     dark: {
       green:      '#34d399',
       greenDeep:  '#10b981',
@@ -81,11 +81,10 @@ window.SITE_CONFIG = {
     },
 
     /* ---- 首屏背景遮罩：分别控制两种主题下背景图的明暗 ----
-       color       遮罩颜色（RGB 三个数字；255,255,255 为白，6,32,24 为深墨绿）
+       color       遮罩颜色（RGB 三个数字）
        vertical    上 / 中 / 下 的遮挡强度
        horizontal  左 / 中 / 右 的遮挡强度
-       数值 0 ~ 1：越大遮挡越强、背景越接近纯色；越小越透出背景原图
-       例：觉得暗色首屏太暗 → 把 dark.vertical 与 dark.horizontal 调小 */
+       数值 0 ~ 1：越大遮挡越强、背景越接近纯色 */
     scrim: {
       light: {
         color:      '255,255,255',
@@ -105,14 +104,15 @@ window.SITE_CONFIG = {
    * 三、导航栏
    * ======================================================================== */
   nav: {
-    cta: { text: '加入我们', href: '#contact' },   // 右侧按钮；不需要则设 cta: null
+    cta: null,   // 右侧按钮；不需要则设 cta: null
     items: [
       { text: '首页',     href: '#home' },
-      { text: '公司简介', href: '#about' },
+      { text: '关于海麦', href: '#about' },
+      { text: '主营业务', href: '#business' },
       { text: '核心优势', href: '#advantage' },
-      { text: '创业体系', href: '#support' },
-      { text: '福利待遇', href: '#welfare' },
-      { text: '企业文化', href: '#culture' },
+      { text: '团队文化', href: '#culture' },
+      { text: '发展历程', href: '#milestones' },
+      { text: '精彩瞬间', href: '#gallery' },
       { text: '联系我们', href: '#contact' }
     ]
   },
@@ -125,136 +125,78 @@ window.SITE_CONFIG = {
 
     /* ---- 背景图片设置 ---- */
     bg: {
-      dir:        'home-bg',    // 背景图文件夹
-      prefix:     'hero-bg-',   // 文件名前缀
-      // 按序号命名即可：hero-bg-1.jpg、hero-bg-2.png、hero-bg-3.bmp ……
-      // 各张图的后缀可以不同，序号建议从 1 开始连续
-      //   · 文件夹里 0 张图 → 使用下面的 defaultGradient 默认背景
-      //   · 1 张图           → 静态展示
-      //   · 2 张及以上       → 自动轮播（带底部圆点与左右切换）
-      extensions: ['png', 'jpg', 'jpeg', 'webp', 'gif', 'avif', 'bmp'], // 支持的图片后缀
-      maxCount:      20,  // 最多探测到第几个序号
-      maxMisses:     3,   // 连续探测失败几个序号后停止（中间跳号不影响后续图片）
-      probeTimeout:  8000,// 单张图探测超时（毫秒），超时视为不存在
+      dir:        'home-bg',
+      prefix:     'hero-bg-',
+      extensions: ['png', 'jpg', 'jpeg', 'webp', 'gif', 'avif', 'bmp'],
+      maxCount:      20,
+      maxMisses:     3,
+      probeTimeout:  8000,
 
-      /* ---- 加载策略（图片较大时建议保持下面这套默认设置） ----
-
-         files    可选：直接把图片路径写在这里，填了就跳过自动探测，首屏最快。
-                  例：files: ['home-bg/hero-bg-1.png', 'home-bg/hero-bg-2.png']
-                  留空数组 [] 则沿用下面的自动探测。
-
-         lazyLoad true（默认）→ 首屏只加载第一张；第一张显示出来后，
-                  再自动预加载它左右相邻的图，之后每切换一张就补一张。
-                  好处：首屏最快出图，且永远不会同时下载 5 张大图。
-                  false → 一次性加载全部（图很小、或希望切换零等待时可关）
-
-         preloadCount  首图显示后，向两侧各预加载几张（默认 1）。
-                  设 0 表示完全不预加载（切换时需现加载）；设 2 则左右各 2 张。
-
-         preloadWait   点击圆点/箭头切到一张「还没加载好」的图时，
-                  最多等它多少毫秒再切换（默认 0 = 立即切换，图好了自动显示）。 */
-      files:        [],
+      /* 首屏沿用渐进加载：只先加载第一张，显示后再补相邻图片 */
+      files:        [
+        'home-bg/hero-bg-1.webp',
+        'home-bg/hero-bg-2.webp',
+        'home-bg/hero-bg-3.webp',
+        'home-bg/hero-bg-4.webp',
+        'home-bg/hero-bg-5.webp'
+      ],
       lazyLoad:     true,
-      preloadCount: 1,
+      preloadCount: 2,
       preloadWait:  0,
 
-      interval:    3000,  // 轮播间隔（毫秒，1000 = 1 秒）
-      autoplay:    true,  // 是否自动轮播（false 则只能手动切换）
-      pauseOnHover: false, // 鼠标停在首屏时暂停轮播
-      showArrows:  false,  // 是否显示左右切换箭头
-      showDots:    true,  // 是否显示底部圆点指示器
+      interval:    3000,
+      autoplay:    true,
+      pauseOnHover: false,
+      showArrows:  false,
+      showDots:    true,
 
-      /* ---- 图片切换动画 ----
-         transition 可填：
-           'slide'  平移（默认）—— 新图从右侧滑入、旧图向左滑出
-           'fade'   淡入淡出
-           'cover'  覆盖 —— 新图由一侧展开覆盖旧图
-           'zoom'   缩放淡入
-         说明：kenBurns 推镜仅在 'fade' 下生效，其余动画需要占用 transform */
       transition:         'zoom',
-      transitionDuration: 1000,   // 动画时长（毫秒）
-      transitionEasing:   'cubic-bezier(.2,.7,.3,1)', // 动画缓动曲线
-
-      kenBurns:    true,  // 缓慢推镜效果（仅 fade 动画下生效）
-
-      /* 系统开启「减少动效」时，是否连轮播切换动画一起关闭
-         false（默认）→ 轮播动画照常播放；true → 遵循系统设置、不做动画 */
+      transitionDuration: 1000,
+      transitionEasing:   'cubic-bezier(.2,.7,.3,1)',
+      kenBurns:    true,
       respectReducedMotion: false,
 
-      // 文件夹为空时使用的默认背景（可填渐变或纯色）
       defaultGradient: 'linear-gradient(135deg, #e8f5ef 0%, #f4faf7 45%, #e9f1f9 100%)'
     },
 
-    // 首屏背景遮罩的明暗设置见上方 theme.scrim（按亮色 / 暗色分别配置）
+    badge: '跨境电商本土化运营 · 助力中国品牌出海',
 
-    badge: '鑫美丞集团旗下子公司',      // 顶部小标签；不需要则设 badge: ''
+    title: ['让世界乐享', '中国智造'],
 
-    title: ['让世界乐享', '中国制造'],  // 主标题；数组最后一项显示为渐变强调色
-
-    /* ---- 主标题文字样式（全部留空则跟随主题默认） ----
-       下面 fontFamily 是「两行统一」的字体；两行要用不同字体请用下面的 titleLines */
+    /* ---- 主标题文字样式 ---- */
     titleStyle: {
-      fontFamily:    '',      // 字体，如 '思源黑体' / 'Microsoft YaHei'；留空用主题默认
-      color:         '',      // 文字颜色，如 '#ffffff' / 'rgba(255,255,255,.95)'；留空跟随主题
-      gradient:      'auto',  // 强调行（数组最后一项）渐变：
-                              //   'auto'  → 使用品牌渐变
-                              //   'none'  → 不用渐变，与整行同色
-                              //   自定义  → 如 'linear-gradient(90deg, #0cb876ff, #eed33dff)'
-      fontSize:      '',      // 如 '72px'；留空为响应式默认（随屏幕自适应）
-      fontWeight:    '',      // 如 800；留空为默认
-      letterSpacing: '10px',      // 字间距，如 '4px'；留空为默认 2px
-      lineHeight:    '',      // 行高，如 1.2；留空为默认
-      textShadow:    '0 10px 10px rgba(163, 163, 163, 0.5)',      // 自定义阴影，如 '0 6px 10px rgba(124, 124, 124, 0.7)'；留空用主题默认
-      enableShadow:  true,    // false 则完全去掉阴影
-
-      /* 文字描边（两行通用；两行要不同请用下面的 titleLines） */
-      strokeColor:   '',      // 描边颜色，如 '#0b6b4c' / 'rgba(0,0,0,.55)'
-      strokeWidth:   ''       // 描边粗细，如 '2px'
+      fontFamily:    '',
+      color:         '',
+      gradient:      'auto',
+      fontSize:      '',
+      fontWeight:    '',
+      letterSpacing: '6px',
+      lineHeight:    '',
+      textShadow:    '',
+      enableShadow:  true,
+      strokeColor:   '',
+      strokeWidth:   ''
     },
-
-    /* ---- 逐行文字样式：与 title 一一对应 ----
-       留空的字段自动沿用上面 titleStyle 的全局值；填了则以本行为准
-       可填：fontFamily（字体，两行可分别设置）/ color（文字颜色）
-             strokeColor（描边颜色）/ strokeWidth（描边粗细）
-
-       字体填写示例（可写多个，用逗号分隔，前面的优先、后面的作备胎）：
-         '思源黑体'                → 系统已装的字体，直接写名字
-         'Source Han Sans SC'      → 同上
-         'Microsoft YaHei'         → 微软雅黑
-         'KaiTi, STKaiti, serif'   → 楷体，装了就用，没装就用系统衬线体 */
     titleLines: [
-      {   // 第 1 行「让世界乐享」
-        fontFamily:  '',
-        color:       '',
-        strokeColor: '',
-        strokeWidth: ''
-      },
-      {   // 第 2 行「中国制造」（渐变强调行）
-        fontFamily:  '',
-        color:       '',
-        strokeColor: 'rgba(0, 0, 0, 1)',
-        strokeWidth: '1px'
-      }
+      { fontFamily: '', color: '', strokeColor: '', strokeWidth: '' },
+      { fontFamily: '', color: '', strokeColor: '', strokeWidth: '' }
     ],
 
-    sub: '专注海外仓本土店铺运营 · 为全球消费者带来优质中国制造<br>为有理想的年轻人搭建实现事业梦想的舞台',
+    sub: '跨境电商本土化运营 · 助力中国品牌出海',
 
     buttons: [
-      { text: '了解海麦', href: '#about',   style: 'primary' },  // style: primary / outline
+      { text: '了解海麦', href: '#about',   style: 'primary' },
       { text: '联系我们', href: '#contact', style: 'outline' }
     ],
 
-    /* ---- 首屏数据条 ----
-       value 为数字（会自动滚动计数）；plain: true 则不计数、直接显示原文 */
+    /* ---- 首屏数据条 ---- */
     stats: [
-      { value: 2020, suffix: '',  label: '成立年份',     plain: true },
-      { value: 70,   suffix: '+', label: '国内团队' },
-      { value: 150,  suffix: '+', label: '海外本土团队' },
-      { value: 5,    suffix: '',  label: '海外仓国家' }
+      { value: 2020, suffix: '',  label: '公司成立',     plain: true },
+      { value: 80,   suffix: '+', label: '国内团队' },
+      { value: 100,  suffix: '+', label: '海外本土团队' },
+      { value: 6,    suffix: '',  label: '自建海外仓' }
     ],
 
-    /* 是否显示首屏底部的"向下探索"图标与文字
-       （设为 false 可避免它与数据条、轮播控件挤在一起） */
     showScrollHint: true
   },
 
@@ -263,54 +205,72 @@ window.SITE_CONFIG = {
    * 五、内容板块
    *      sectionOrder 决定板块顺序；把某项的 show 改成 false 即可隐藏该板块
    * ======================================================================== */
-  sectionOrder: ['about', 'global', 'advantage', 'support', 'welfare', 'culture', 'contact'],
+  sectionOrder: ['about', 'business', 'advantage', 'culture', 'milestones', 'gallery', 'contact'],
 
   sections: {
 
-    /* ---------------------------------------------------------------- 公司简介 */
+    /* ---------------------------------------------------------------- 关于海麦 */
     about: {
       show: true,
       id: 'about',
-      variant: 'tint',                  // plain(白) / tint(浅色) / soft(彩色渐变)
-      eyebrow: 'ABOUT US',              // 小标题
-      title: ['关于', '海麦'],           // 数组最后一项为渐变强调色
-      desc: '一家致力于通过跨境电商，将中国优质制造与全球消费者快乐连接的创业型平台',
+      variant: 'tint',
+      eyebrow: 'ABOUT HAIMAI',
+      title: ['关于', '海麦'],
+      desc: '依托中国供应链，服务中国品牌出海与自有品牌经营',
 
       paragraphs: [
-        '义乌海麦进出口有限公司是<strong>鑫美丞集团旗下子公司</strong>，专注海外仓本土店铺运营，始终以<em class="quote-mark">“让世界乐享中国制造，让年轻人有一个创业平台”</em>为使命。',
-        '公司成立于 <strong>2020 年</strong>，总部坐落于义乌，并于杭州设立分公司。我们构建了 <strong>国内 70+、海外本土 150+</strong> 的全球化协作团队，在菲律宾、马来西亚、印尼、泰国、哈萨克斯坦设立海外仓与直播基地，实现真正的本土化运营。',
-        '依托独特的<strong>“创业者支持体系”</strong>，我们提供从市场洞察、精选供应链、数据中台、运营 SOP 到财务后勤的全方位支持，晋升链路清晰，为创业清除障碍，让每一位伙伴都能拥有属于自己的事业。'
+        '义乌市海麦进出口有限公司成立于 <strong>2020 年 2 月</strong>，总部位于浙江义乌，在杭州设有分公司。公司主营<strong>跨境电商本土化运营</strong>，依托中国供应链，服务中国品牌出海与自有品牌经营，业务覆盖东南亚、中亚、俄语区及全球市场。',
+        '成立六年来，公司从 <strong>4 人创业团队</strong>发展为国内团队 <strong>80 余人</strong>、海外本土团队超百人的组织，设有 <strong>9 个市场部</strong>、<strong>6 个自建海外仓</strong>（含印尼双仓），本土仓储面积 <strong>10000 平方米以上</strong>，年订单处理量超过 <strong>400 万单</strong>。'
       ],
 
       highlights: [
-        '业务部门人均薪资 <strong>10K+</strong>',
-        '综合事务部人均薪资 <strong>8K</strong>',
-        '总部义乌 · 分公司杭州，双核驱动',
-        '海麦创业型组织 —— 与梦想者同行'
+        '总部浙江义乌 · 杭州设有分公司',
+        '业务覆盖东南亚、中亚、俄语区及全球市场',
+        '国内团队 80 余人 · 海外本土团队超百人',
+        '9 个市场部 · 6 个自建海外仓'
       ],
 
       statCards: [
-        { value: 2020, suffix: '',  label: '公司成立',           plain: true },
-        { value: 220,  suffix: '+', label: '全球协作伙伴' },
-        { value: 5,    suffix: '',  label: '海外仓与直播基地' },
-        { value: 100,  suffix: '+', label: '五年成就合伙人目标' }
+        { value: 2020, suffix: '年', label: '公司成立',           plain: true },
+        { value: 80,   suffix: '+', label: '国内团队' },
+        { value: 100,  suffix: '+', label: '海外本土团队' },
+        { value: 400,  suffix: '万+', label: '年订单处理量' }
       ]
     },
 
-    /* ---------------------------------------------------------------- 全球化布局 */
-    global: {
+    /* ---------------------------------------------------------------- 主营业务与产品 */
+    business: {
       show: true,
-      id: 'global',
+      id: 'business',
       variant: 'plain',
-      eyebrow: 'GLOBAL PRESENCE',
-      title: ['全球化', '布局'],
-      desc: '深耕东南亚，辐射中亚，构建本土化运营网络',
+      eyebrow: 'OUR BUSINESS',
+      title: ['主营业务', '与产品'],
+      desc: '从产业带到海外仓，从自有品牌到全球渠道，构建本土化运营闭环',
       items: [
-        { code: 'PH', name: '菲律宾',     desc: '海外仓 · 直播基地' },
-        { code: 'MY', name: '马来西亚',   desc: '海外仓 · 直播基地' },
-        { code: 'ID', name: '印度尼西亚', desc: '海外仓 · 直播基地' },
-        { code: 'TH', name: '泰国',       desc: '海外仓 · 直播基地' },
-        { code: 'KZ', name: '哈萨克斯坦', desc: '海外仓 · 直播基地' }
+        {
+          index: '01',
+          icon: '📦',
+          title: '本土化运营',
+          subtitle: '商品前置，本地交付',
+          text: '将商品提前备至海外本土仓，由本地团队完成交付与售后，让中国品牌更贴近当地消费者。',
+          flow: ['产业带采购', '义乌集货', '海运出口', '海外仓备货', '本地化交付']
+        },
+        {
+          index: '02',
+          icon: '🏷️',
+          title: '品牌经营',
+          subtitle: '自有品牌与代理品牌双线并行',
+          text: '自有品牌与代理品牌双线经营，覆盖家居、宠物、文创、建材四大跨境高频品类。',
+          tags: ['家居', '宠物', '文创', '建材']
+        },
+        {
+          index: '03',
+          icon: '🌏',
+          title: '平台与站点',
+          subtitle: '多区域渠道协同布局',
+          text: '东南亚布局 Shopee / TikTok / Lazada，中亚与俄语区布局 Ozon / Wildberries / Kaspi，并探索 SHEIN / Temu 全球渠道。',
+          tags: ['马来西亚', '菲律宾', '印尼', '泰国', '哈萨克斯坦', '俄罗斯', '跨境全球站']
+        }
       ]
     },
 
@@ -320,94 +280,184 @@ window.SITE_CONFIG = {
       id: 'advantage',
       variant: 'tint',
       eyebrow: 'CORE ADVANTAGES',
-      title: ['实力与', '机遇并存'],
-      desc: '全链路自营体系 + 创业孵化平台，让每一份努力都有确定的回报',
+      title: ['核心', '优势'],
+      desc: '五大能力支撑，让中国品牌更稳地走向全球市场',
       items: [
         {
           index: '01',
-          icon: '🏭',
-          title: '全链路自营体系',
-          subtitle: '保障高效运营',
-          text: '我们自建东南亚四国海外仓，实现 <strong>“选品 — 备货 — 海运 — 入库 — 发货”</strong> 全流程无缝对接，从供应链源头到终端配送全程可控，有效降低运营成本、提升履约效率，为业务稳定开展筑牢坚实基础。',
-          flow: ['选品', '备货', '海运', '入库', '发货']   // 流程标签；不需要则删掉此行
+          icon: '🏬',
+          title: '本地履约',
+          subtitle: '货物前置到当地',
+          text: '6 个自建海外仓、10000 平方米以上本土仓，货物前置到当地，改善时效与退换货体验。'
         },
         {
           index: '02',
-          icon: '🚀',
-          title: '创业孵化平台',
-          subtitle: '助力事业成长',
-          text: '我们为优秀人才提供全方位资源支持，助力孵化自有品牌 —— 不仅共享集团成熟的供应链与物流体系，更能依托公司海外仓与本土店铺运营经验，让你的创业想法从蓝图落地为现实，<strong>真正拥有属于自己的事业</strong>。',
-          tags: ['品牌孵化', '供应链共享', '运营赋能']      // 标签；不需要则删掉此行
+          icon: '🔗',
+          title: '全链路能力',
+          subtitle: '一站式运营闭环',
+          text: '从采购、集货、海运到仓储、运营、交付，形成一站式运营闭环。'
+        },
+        {
+          index: '03',
+          icon: '🌐',
+          title: '多市场布局',
+          subtitle: '9 个市场部 · 6 个国家',
+          text: '9 个市场部分布于 6 个国家，分散单一市场风险。'
+        },
+        {
+          index: '04',
+          icon: '📊',
+          title: '数据驱动',
+          subtitle: '市场调研指导经营',
+          text: '以市场调研指导选品与备货，数字化中台支撑经营决策。'
+        },
+        {
+          index: '05',
+          icon: '📜',
+          title: '知识产权',
+          subtitle: '持续积累产品壁垒',
+          text: '代理品牌拥有 200 余款宠物用品，累计 5 项发明专利、8 项实用新型专利、100 余项外观专利。'
         }
       ]
     },
 
-    /* ---------------------------------------------------------------- 创业者支持体系 */
-    support: {
-      show: true,
-      id: 'support',
-      variant: 'plain',
-      eyebrow: 'SUPPORT SYSTEM',
-      title: ['创业者', '支持体系'],
-      desc: '晋升链路清晰，从市场洞察到财务后勤，全方位为创业清除障碍',
-      items: [
-        { num: '01', title: '市场洞察',   text: '精准捕捉海外消费趋势，让选品决策有据可依' },
-        { num: '02', title: '精选供应链', text: '严选优质中国制造，源头把控品质与成本' },
-        { num: '03', title: '数据中台',   text: '全链路数据可视化，驱动精细化运营决策' },
-        { num: '04', title: '运营 SOP',   text: '标准化作业流程，让成功经验可复制可沉淀' },
-        { num: '05', title: '财务后勤',   text: '资金结算与后勤保障，让创业者专注业务本身' }
-      ]
-    },
-
-    /* ---------------------------------------------------------------- 福利待遇 */
-    welfare: {
-      show: true,
-      id: 'welfare',
-      variant: 'tint',
-      eyebrow: 'WELFARE',
-      title: ['工作与生活', '同频美好'],
-      desc: '持续完善的福利体系，让你工作有动力、生活有温度',
-      items: [
-        { icon: '💰', title: '薪酬激励', text: '高提成机制 + 丰厚年终奖，你的付出与回报直接挂钩。' },
-        { icon: '🍉', title: '日常关怀', text: '不定期水果下午茶，为工作注入满满活力。' },
-        { icon: '🍻', title: '团队互动', text: '每月聚餐增进情谊，每年 2-3 次集体旅游放松身心。' },
-        { icon: '🎁', title: '更多惊喜', text: '持续完善的福利体系，让每一份努力都被温柔以待。' }
-      ],
-
-      /* 工作氛围（显示在福利卡片下方）；不需要则设 show: false */
-      atmosphere: {
-        show: true,
-        quote: '最棒的工作环境莫过于<br>与一群优秀的伙伴一起做有挑战的事',
-        title: '纯粹向上 · 协作共赢',
-        text: '在这里，没有复杂的职场关系，只有舒适友好的氛围 —— 同事之间真诚交流、愉快协作，大家目标一致、共同向上，让每一份努力都能聚焦在有价值的事上。',
-        tags: ['真诚交流', '愉快协作', '目标一致', '共同向上']
-      }
-    },
-
-    /* ---------------------------------------------------------------- 企业文化 */
+    /* ---------------------------------------------------------------- 团队与文化 */
     culture: {
       show: true,
       id: 'culture',
       variant: 'soft',
-      eyebrow: 'OUR CULTURE',
-      title: ['企业', '文化'],
-      desc: '海麦创业型组织 —— 与梦想者同行，让世界乐享中国制造',
+      eyebrow: 'TEAM & CULTURE',
+      title: ['团队与', '文化'],
+      desc: '以 97 后为主的年轻团队，扁平化管理，一线意见直达决策层',
+      intro: '国内团队 80 余人，以 97 后为主，实行扁平化管理，一线意见可直达决策层；海外另有本土团队，分布在菲律宾、马来西亚、印尼、泰国、哈萨克斯坦、俄罗斯的直播与仓储岗位。',
       items: [
         {
           label: '使命 · MISSION',
-          title: '让世界乐享中国制造',
-          text: '把中国优质制造，通过跨境电商快乐地连接到全球每一位消费者。'
+          title: '让世界乐享中国智造',
+          text: '依托中国供应链与本土化运营能力，把中国智造带到全球消费者身边。'
         },
         {
           label: '愿景 · VISION',
-          title: '5 年成就百位合伙人',
-          text: '用五年时间，成就一百位事业合伙人，让更多人拥有自己的事业。'
+          title: '2036 年进入浙江跨境领域前十',
+          text: '以长期主义深耕跨境电商，稳步迈向区域领先。'
         },
         {
           label: '价值观 · VALUES',
-          title: '',                                        // 留空则用下面的 values 渲染关键词
+          title: '',
           values: ['进取', '团结', '卓越', '共赢'],
           text: '以进取的姿态前行，以团结的力量成就，以卓越的标准要求，以共赢的格局共享成果。'
+        }
+      ],
+      talent: {
+        title: '人才培养',
+        text: '设系统课程孵化体系，由站点讲师授课；合伙人一对一带教，配套运营 → 合伙人 → 类目 / 项目负责人晋升通道。',
+        steps: [
+          { num: '01', title: '系统课程孵化', text: '体系化课程，帮助新人快速上手跨境业务' },
+          { num: '02', title: '站点讲师授课', text: '一线实战经验，沉淀为可复制的方法' },
+          { num: '03', title: '合伙人一对一带教', text: '成长路上有人带、有人教、有人托底' },
+          { num: '04', title: '清晰晋升通道', text: '运营 → 合伙人 → 类目 / 项目负责人' }
+        ]
+      }
+    },
+
+    /* ---------------------------------------------------------------- 发展历程与成果 */
+    milestones: {
+      show: true,
+      id: 'milestones',
+      variant: 'tint',
+      eyebrow: 'MILESTONES',
+      title: ['发展历程', '与成果'],
+      desc: '从 4 人起步，到覆盖多国的本土化运营网络',
+      items: [
+        { year: '2020', title: '从义乌出发', text: '4 人团队起步，从义乌进入跨境电商赛道。' },
+        { year: '2024', title: '国内团队突破 30 人', text: '国内团队突破 30 人，业务规模稳步扩大。' },
+        { year: '2025', title: '海外仓网络加速落地', text: '国内团队超 50 人；7 月完成泰国乌隆他尼仓（2500 ㎡），11 月启用哈萨克斯坦阿拉木图中亚首仓。' },
+        { year: '2026', title: '高峰期 80 人以上', text: '国内团队高峰期 80 人以上，海外本土团队超百人。' }
+      ]
+    },
+
+    /* ---------------------------------------------------------------- 精彩瞬间（图片素材） */
+    gallery: {
+      show: true,
+      id: 'gallery',
+      variant: 'plain',
+      eyebrow: 'MOMENTS',
+      title: ['精彩', '瞬间'],
+      desc: '培训、团建、节日、校招……记录海麦人的日常',
+      /* 每个子目录展示为一个模块。
+         加载策略：模块进入视口后先加载第一张，第一张加载完成后再逐张加载其余图片。 */
+      modules: [
+        {
+          title: '新人培训',
+          dir: '图片素材/01 - 新人培训',
+          images: [
+            '微信图片_2026-12-08_161648_759.jpg',
+            '微信图片_2026-12-08_161652_806.jpg',
+            '微信图片_2026-12-08_161654_926.jpg'
+          ]
+        },
+        {
+          title: '莫干山团建',
+          dir: '图片素材/02 - 莫干山团建',
+          images: [
+            '微信图片_2026-12-08_161656_607.jpg',
+            '微信图片_2026-12-08_161658_136.jpg',
+            '微信图片_2026-12-08_161659_471.jpg'
+          ]
+        },
+        {
+          title: '趣味运动会',
+          dir: '图片素材/03 - 趣味运动会',
+          images: [
+            '微信图片_2026-12-08_161701_127.jpg',
+            '微信图片_2026-12-08_161702_655.jpg',
+            '微信图片_2026-12-08_161704_159.jpg'
+          ]
+        },
+        {
+          title: '中秋节',
+          dir: '图片素材/04 - 中秋节',
+          images: [
+            '微信图片_2026-12-08_161705_597.jpg',
+            '微信图片_2026-12-08_161706_982.jpg',
+            '微信图片_2026-12-08_161725_694.jpg'
+          ]
+        },
+        {
+          title: '湖南女院领导参观公司',
+          dir: '图片素材/05 - 湖南女院领导参观公司',
+          images: [
+            '微信图片_2026-12-08_161708_495.jpg',
+            '微信图片_2026-12-08_161709_951.jpg',
+            '微信图片_2026-12-08_161711_358.jpg'
+          ]
+        },
+        {
+          title: '爆品启动会',
+          dir: '图片素材/06 - 爆品启动会',
+          images: [
+            '微信图片_2026-12-08_161712_783.jpg',
+            '微信图片_2026-12-08_161714_159.jpg'
+          ]
+        },
+        {
+          title: '运营培训',
+          dir: '图片素材/07 - 运营培训',
+          images: [
+            '微信图片_2026-12-08_161715_655.jpg',
+            '微信图片_2026-12-08_161717_062.jpg'
+          ]
+        },
+        {
+          title: '校招',
+          dir: '图片素材/08 - 校招',
+          images: [
+            '微信图片_2026-12-08_161718_719.jpg',
+            '微信图片_2026-12-08_161720_287.jpg',
+            '微信图片_2026-12-08_161721_623.jpg',
+            '微信图片_2026-12-08_161723_072.jpg',
+            '微信图片_2026-12-08_161724_390.jpg'
+          ]
         }
       ]
     },
@@ -419,19 +469,19 @@ window.SITE_CONFIG = {
       variant: 'plain',
       eyebrow: 'CONTACT US',
       title: ['联系', '我们'],
-      desc: '期待与怀揣梦想的你相遇，一起在跨境电商领域创造更多可能',
+      desc: '期待与你相遇，一起把中国智造带向更广阔的市场',
 
-      /* main: true 的卡片为高亮主卡片（仅建议设一张） */
       cards: [
-        { icon: '📍', title: '公司地址',   text: '国际陆港电商城二期 21 座 612', main: true },
-        { icon: '🏢', title: '义乌总部',   text: '金华义乌市义乌市海麦进出口有限公司<br>21 座 6 楼 612' },
-        { icon: '🌆', title: '杭州分公司', text: '杭州滨江区 JWK 聚才大厦<br>10 楼 1002 室 美丞科技' }
+        { icon: '📍', title: '义乌总部',   text: '浙江省义乌市陆港国际电商城二期 21 座 612', main: true },
+        { icon: '🏢', title: '杭州分公司', text: '浙江省杭州市滨江区聚才大厦 1002' },
+        { icon: '✉️', title: '简历投递',   text: '<a href="mailto:yiwuhaimai1@163.com">yiwuhaimai1@163.com</a>' },
+        { icon: '📞', title: '招聘咨询',   text: '周先生<br><a href="tel:15164400968">151-6440-0968</a>' }
       ],
 
       banner: {
         show: true,
-        title: '与梦想者同行',
-        text: '无论你是想深耕跨境电商，还是希望孵化属于自己的品牌 —— 海麦都欢迎你。',
+        title: '与海麦一起出发',
+        text: '如果你也相信中国品牌出海的力量，欢迎加入我们。',
         button: { text: '返回顶部', href: '#home' }
       }
     }
@@ -443,16 +493,17 @@ window.SITE_CONFIG = {
    * ======================================================================== */
   footer: {
     showLogo: true,
-    slogan: '海麦创业型组织 —— 与梦想者同行，让世界乐享中国制造',
+    slogan: '让世界乐享中国智造',
     navTitle: '快速导航',
-    navLinks: 'auto',           // 'auto' 沿用顶部导航；也可手动写 [{ text:'首页', href:'#home' }]
+    navLinks: 'auto',
     contactTitle: '联系我们',
     contacts: [
-      '义乌：国际陆港电商城二期 21 座 612',
-      '杭州：滨江区 JWK 聚才大厦 10 楼 1002 室'
+      '义乌总部：浙江省义乌市陆港国际电商城二期 21 座 612',
+      '杭州分公司：浙江省杭州市滨江区聚才大厦 1002',
+      '简历投递：yiwuhaimai1@163.com'
     ],
     copyright: '义乌市海麦进出口有限公司 版权所有',
-    extra: '鑫美丞集团旗下子公司'   // 版权行右侧文字；不需要则设 extra: ''
+    extra: ''
   },
 
 
@@ -462,14 +513,14 @@ window.SITE_CONFIG = {
   behavior: {
     floatButtons: {
       show: true,
-      showAfter: 260,   // 页面向下滚动多少像素后显示（0 表示始终显示）
-      toTop: true,      // 回到顶部按钮
-      toBottom: true    // 到达底部按钮
+      showAfter: 260,
+      toTop: true,
+      toBottom: true
     },
-    navScrolledAt: 60,      // 滚动多少像素后导航栏变为实心白底
-    navProgress: false,      // 顶部阅读进度条
-    revealAnimation: true,  // 滚动进入时的上浮淡入动画
-    countAnimation: true,   // 数字滚动计数动画
-    mobileBreakpoint: 900   // 移动端菜单断点（像素），一般无需修改
+    navScrolledAt: 60,
+    navProgress: false,
+    revealAnimation: true,
+    countAnimation: true,
+    mobileBreakpoint: 900
   }
 };
