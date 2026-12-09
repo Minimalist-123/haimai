@@ -657,67 +657,48 @@
     const box = makeSection(cfg);
     box.container.appendChild(sectionHead(cfg));
 
-    const wrap = el('div', 'gallery-modules');
-    const pending = [];   // { el, start }，尚未进入加载范围的模块
+    const grid = el('div', 'gallery-card-grid');
+    const pending = [];   // { el, start }，尚未进入加载范围的活动卡片
 
     (cfg.modules || []).forEach(function (mod, mi) {
       const images = mod.images || [];
       if (!images.length) return;
 
-      const moduleEl = el('section', 'gallery-module');
-      const head = el('div', 'gallery-module-head');
-      head.appendChild(el('span', 'gallery-module-index', String(mi + 1).padStart(2, '0')));
-      head.appendChild(el('h3', '', mod.title || ''));
-      moduleEl.appendChild(reveal(head));
+      const id = String(mi + 1).padStart(2, '0');
+      const card = el('a', 'gallery-card');
+      card.href = 'gallery.html?id=' + encodeURIComponent(id);
+      card.setAttribute('aria-label', '查看' + (mod.title || '活动') + '的全部图片');
 
-      const grid = el('div', 'gallery-grid');
+      /* 半透明首图：先占位，进入视口后才开始下载 */
+      const bg = el('div', 'gallery-card-bg');
+      const img = document.createElement('img');
+      img.alt = '';
+      img.decoding = 'async';
+      img.dataset.src = imageUrl(mod.dir, images[0]);
+      bg.appendChild(img);
+      card.appendChild(bg);
 
-      /* 第一张：先占位，等模块进入视口才开始下载 */
-      const first = el('figure', 'gallery-item');
-      const firstImg = document.createElement('img');
-      firstImg.alt = (mod.title || '') + ' 图片 1';
-      firstImg.decoding = 'async';
-      firstImg.dataset.src = imageUrl(mod.dir, images[0]);
-      first.appendChild(firstImg);
-      grid.appendChild(first);
-      moduleEl.appendChild(grid);
-      wrap.appendChild(moduleEl);
+      const overlay = el('div', 'gallery-card-overlay');
+      overlay.appendChild(el('span', 'gallery-card-index', id));
+      overlay.appendChild(el('h3', '', mod.title || ''));
+      overlay.appendChild(el('span', 'gallery-card-action', '查看图集 →'));
+      card.appendChild(overlay);
+
+      grid.appendChild(reveal(card));
 
       let started = false;
       function start() {
         if (started) return;
         started = true;
-
-        /* 第一张加载完成（或失败）后，才逐张追加其余图片 */
-        firstImg.onload = firstImg.onerror = function () {
-          first.classList.add('loaded');
-          let i = 1;
-          function appendNext() {
-            if (i >= images.length) return;
-            const figure = el('figure', 'gallery-item');
-            const img = document.createElement('img');
-            img.alt = (mod.title || '') + ' 图片 ' + (i + 1);
-            img.loading = 'lazy';
-            img.decoding = 'async';
-            img.onload = function () { figure.classList.add('loaded'); };
-            img.onerror = function () { figure.classList.add('loaded', 'failed'); };
-            img.src = imageUrl(mod.dir, images[i]);
-            figure.appendChild(img);
-            grid.appendChild(figure);
-            i++;
-            requestAnimationFrame(appendNext);
-          }
-          requestAnimationFrame(appendNext);
-        };
-        firstImg.src = firstImg.dataset.src;
+        img.onload = img.onerror = function () { bg.classList.add('loaded'); };
+        img.src = img.dataset.src;
       }
-
       if (mi === 0) start();
-      else pending.push({ el: moduleEl, start: start });
+      else pending.push({ el: card, start: start });
     });
 
     /* 用滚动位置判断而不是单纯 IntersectionObserver：
-       即使用户快速滑过某个模块，也能在它离开视口后发现并启动加载。 */
+       即使用户快速滑过某张卡片，也能在它离开视口后发现并启动加载。 */
     function checkPending() {
       for (let i = pending.length - 1; i >= 0; i--) {
         if (pending[i].el.getBoundingClientRect().top < window.innerHeight + 300) {
@@ -733,51 +714,8 @@
     window.addEventListener('scroll', checkPending, { passive: true });
     window.addEventListener('resize', checkPending);
 
-    box.container.appendChild(wrap);
+    box.container.appendChild(grid);
     requestAnimationFrame(checkPending);   // 等板块插入文档后再测量位置
-
-    /* 点击图片单独放大显示 */
-    const lightbox = el('div', 'gallery-lightbox',
-      '<button class="gallery-lightbox-close" type="button" aria-label="关闭放大图片">&times;</button>' +
-      '<img alt=""><p class="gallery-lightbox-caption"></p>');
-    const lightboxImg = $('img', lightbox);
-    const lightboxCaption = $('.gallery-lightbox-caption', lightbox);
-    const lightboxClose = $('.gallery-lightbox-close', lightbox);
-    let lastFocused = null;
-
-    function openLightbox(src, caption) {
-      lastFocused = document.activeElement;
-      lightboxImg.src = src;
-      lightboxImg.alt = caption || '';
-      lightboxCaption.textContent = caption || '';
-      lightbox.classList.add('open');
-      document.body.classList.add('lightbox-open');
-      lightboxClose.focus();
-    }
-    function closeLightbox() {
-      if (!lightbox.classList.contains('open')) return;
-      lightbox.classList.remove('open');
-      document.body.classList.remove('lightbox-open');
-      lightboxImg.removeAttribute('src');
-      if (lastFocused && lastFocused.focus) lastFocused.focus();
-    }
-
-    wrap.addEventListener('click', function (e) {
-      const figure = e.target.closest('.gallery-item');
-      if (!figure) return;
-      const img = $('img', figure);
-      const src = img && (img.currentSrc || img.src || img.dataset.src);
-      if (src) openLightbox(src, img.alt);
-    });
-    lightboxClose.addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', function (e) {
-      if (e.target === lightbox) closeLightbox();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeLightbox();
-    });
-    document.body.appendChild(lightbox);
-
     return box.section;
   }
 

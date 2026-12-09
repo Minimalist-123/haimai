@@ -147,7 +147,7 @@ window.SITE_CONFIG = {
       interval:    3000,
       autoplay:    true,
       pauseOnHover: false,
-      showArrows:  false,
+      showArrows:  true,   // 首屏左右两端显示上一张 / 下一张按钮
       showDots:    true,
 
       transition:         'zoom',

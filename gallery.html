@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>精彩瞬间</title>
+<meta name="description" content="">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="css/style.css">
+<script>
+/* 首屏绘制前应用已保存的主题，避免闪白/闪黑 */
+(function () {
+  try {
+    var t = localStorage.getItem('haimai-theme');
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+</head>
+<body class="gallery-page">
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="brand" id="brand"></a>
+    <nav class="nav-links">
+      <a class="nav-link" href="index.html#gallery">精彩瞬间</a>
+      <a class="nav-link" href="index.html#about">关于海麦</a>
+      <a class="nav-link" href="index.html#contact">联系我们</a>
+    </nav>
+    <a href="index.html" class="btn btn-gold nav-cta subpage-home">返回主页</a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题" title="切换亮色 / 暗色主题">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4.2"/>
+        <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main class="subpage-main">
+  <section class="subpage-hero">
+    <div class="container">
+      <a class="subpage-back" href="index.html#gallery">← 返回精彩瞬间</a>
+      <div class="subpage-eyebrow">GALLERY · 精彩瞬间</div>
+      <h1 id="pageTitle">精彩瞬间</h1>
+      <p id="pageDesc">记录海麦人的日常，点击任意图片可放大查看。</p>
+    </div>
+  </section>
+
+  <section class="section subpage-section">
+    <div class="container">
+      <div class="subpage-toolbar">
+        <span id="pageCount"></span>
+        <a href="index.html" class="btn btn-outline">返回主页</a>
+      </div>
+      <div class="gallery-grid" id="pageGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer subpage-footer">
+  <div class="container" id="pageFooter"></div>
+</footer>
+
+<div class="gallery-lightbox" id="lightbox">
+  <button class="gallery-lightbox-close" type="button" aria-label="关闭放大图片">&times;</button>
+  <img alt="">
+  <p class="gallery-lightbox-caption"></p>
+</div>
+
+<noscript>
+  <div class="noscript-tip">本站内容需要启用 JavaScript 才能正常显示，请在浏览器中开启后刷新页面。</div>
+</noscript>
+
+<script src="js/config.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var CFG = window.SITE_CONFIG || {};
+  var site = CFG.site || {};
+  var themeCfg = CFG.theme || {};
+  var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
+
+  var modules = (((CFG.sections || {}).gallery || {}).modules) || [];
+  var id = new URLSearchParams(window.location.search).get('id') || '01';
+  var index = -1;
+  for (var i = 0; i < modules.length; i++) {
+    if (String(i + 1).padStart(2, '0') === id) { index = i; break; }
+  }
+  if (index < 0) index = 0;
+  var mod = modules[index] || { title: '精彩瞬间', images: [] };
+  var title = mod.title || '精彩瞬间';
+
+  function imageUrl(dir, name) {
+    return String(dir).split('/').map(function (part) {
+      return encodeURIComponent(part);
+    }).join('/') + '/' + encodeURIComponent(name);
+  }
+
+  /* ---------- 标题与品牌 ---------- */
+  document.title = title + ' | ' + site.name;
+  var descMeta = $('meta[name="description"]');
+  if (descMeta) descMeta.setAttribute('content', title + '图集 - ' + site.name);
+
+  var brand = $('#brand');
+  if (brand) {
+    brand.href = 'index.html';
+    var logo = new Image();
+    logo.src = site.logo;
+    logo.className = 'brand-logo';
+    logo.alt = (site.name || '') + ' logo';
+    var text = document.createElement('span');
+    text.className = 'brand-text';
+    var strong = document.createElement('strong');
+    strong.textContent = site.name || '';
+    var en = document.createElement('em');
+    en.textContent = site.nameEn || '';
+    text.appendChild(strong);
+    text.appendChild(en);
+    brand.appendChild(logo);
+    brand.appendChild(text);
+  }
+
+  $('#pageTitle').textContent = title;
+  $('#pageDesc').textContent = '记录海麦人的日常，点击任意图片可放大查看。';
+  $('#pageCount').textContent = '共 ' + (mod.images || []).length + ' 张图片';
+  $('#pageFooter').innerHTML = '<p><a href="index.html">' + (site.name || '海麦') +
+    '</a> 版权所有 · <a href="index.html#gallery">返回精彩瞬间</a></p>';
+
+  /* ---------- 主题（与主站共用配色和本地记忆） ---------- */
+  var THEME_VARS = {
+    green: '--green', greenDeep: '--green-deep', greenLight: '--green-light',
+    blue: '--blue', blueDeep: '--blue-deep',
+    gold: '--gold', goldLight: '--gold-light', goldDeep: '--gold-deep',
+    bg: '--bg', bgTint: '--bg-tint', card: '--card',
+    ink: '--ink', text: '--text', muted: '--muted', line: '--line'
+  };
+  function applyPalette(mode) {
+    var palette = themeCfg[mode] || {};
+    var root = document.documentElement;
+    Object.keys(THEME_VARS).forEach(function (key) {
+      if (palette[key]) root.style.setProperty(THEME_VARS[key], palette[key]);
+    });
+    var cardRgb = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(String(palette.card || '').trim());
+    if (cardRgb) {
+      root.style.setProperty('--card-rgb',
+        parseInt(cardRgb[1], 16) + ',' + parseInt(cardRgb[2], 16) + ',' + parseInt(cardRgb[3], 16));
+    }
+  }
+  function setTheme(mode) {
+    document.documentElement.setAttribute('data-theme', mode);
+    applyPalette(mode);
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('haimai-theme'); } catch (e) {}
+  setTheme(saved === 'dark' || saved === 'light' ? saved : (themeCfg.defaultTheme === 'light' ? 'light' : 'dark'));
+  $('#themeToggle').addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    try { localStorage.setItem('haimai-theme', next); } catch (e) {}
+  });
+
+  /* ---------- 图片：先加载第一张，完成后再逐张追加其余图片 ---------- */
+  var grid = $('#pageGrid');
+  var images = mod.images || [];
+
+  if (images.length) {
+    var first = document.createElement('figure');
+    first.className = 'gallery-item';
+    var firstImg = document.createElement('img');
+    firstImg.alt = title + ' 图片 1';
+    firstImg.decoding = 'async';
+    first.appendChild(firstImg);
+    grid.appendChild(first);
+
+    firstImg.onload = firstImg.onerror = function () {
+      first.classList.add('loaded');
+      var i = 1;
+      function appendNext() {
+        if (i >= images.length) return;
+        var fig = document.createElement('figure');
+        fig.className = 'gallery-item';
+        var img = document.createElement('img');
+        img.alt = title + ' 图片 ' + (i + 1);
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.onload = function () { fig.classList.add('loaded'); };
+        img.onerror = function () { fig.classList.add('loaded', 'failed'); };
+        img.src = imageUrl(mod.dir, images[i]);
+        fig.appendChild(img);
+        grid.appendChild(fig);
+        i++;
+        requestAnimationFrame(appendNext);
+      }
+      requestAnimationFrame(appendNext);
+    };
+    firstImg.src = imageUrl(mod.dir, images[0]);
+  } else {
+    grid.innerHTML = '<p>暂无图片</p>';
+  }
+
+  /* ---------- 点击放大 ---------- */
+  var lightbox = $('#lightbox');
+  var lbImg = $('img', lightbox);
+  var lbCaption = $('.gallery-lightbox-caption', lightbox);
+  var lbClose = $('.gallery-lightbox-close', lightbox);
+  var lastFocused = null;
+
+  function openLightbox(src, caption) {
+    lastFocused = document.activeElement;
+    lbImg.src = src;
+    lbImg.alt = caption || '';
+    lbCaption.textContent = caption || '';
+    lightbox.classList.add('open');
+    document.body.classList.add('lightbox-open');
+    lbClose.focus();
+  }
+  function closeLightbox() {
+    if (!lightbox.classList.contains('open')) return;
+    lightbox.classList.remove('open');
+    document.body.classList.remove('lightbox-open');
+    lbImg.removeAttribute('src');
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+
+  grid.addEventListener('click', function (e) {
+    var fig = e.target.closest('.gallery-item');
+    if (!fig) return;
+    var img = $('img', fig);
+    var src = img && (img.currentSrc || img.src);
+    if (src) openLightbox(src, img.alt);
+  });
+  lbClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function (e) {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeLightbox();
+  });
+})();
+</script>
+</body>
+</html>
