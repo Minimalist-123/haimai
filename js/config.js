@@ -108,10 +108,6 @@ window.SITE_CONFIG = {
     items: [
       { text: '首页',     href: '#home' },
       { text: '关于海麦', href: '#about' },
-      { text: '主营业务', href: '#business' },
-      { text: '核心优势', href: '#advantage' },
-      { text: '团队文化', href: '#culture' },
-      { text: '发展历程', href: '#milestones' },
       { text: '精彩瞬间', href: '#gallery' },
       { text: '联系我们', href: '#contact' }
     ]
@@ -205,7 +201,7 @@ window.SITE_CONFIG = {
    * 五、内容板块
    *      sectionOrder 决定板块顺序；把某项的 show 改成 false 即可隐藏该板块
    * ======================================================================== */
-  sectionOrder: ['about', 'business', 'advantage', 'culture', 'milestones', 'gallery', 'contact'],
+  sectionOrder: ['about', 'market', 'gallery', 'contact'],
 
   sections: {
 
@@ -217,24 +213,48 @@ window.SITE_CONFIG = {
       eyebrow: 'ABOUT HAIMAI',
       title: ['关于', '海麦'],
       desc: '依托中国供应链，服务中国品牌出海与自有品牌经营',
+      video: '视频素材/关于海麦.mp4',
+      moreLink: { text: '了解更多', href: 'about.html' },
 
       paragraphs: [
         '义乌市海麦进出口有限公司成立于 <strong>2020 年 2 月</strong>，总部位于浙江义乌，在杭州设有分公司。公司主营<strong>跨境电商本土化运营</strong>，依托中国供应链，服务中国品牌出海与自有品牌经营，业务覆盖东南亚、中亚、俄语区及全球市场。',
         '成立六年来，公司从 <strong>4 人创业团队</strong>发展为国内团队 <strong>80 余人</strong>、海外本土团队超百人的组织，设有 <strong>9 个市场部</strong>、<strong>6 个自建海外仓</strong>（含印尼双仓），本土仓储面积 <strong>10000 平方米以上</strong>，年订单处理量超过 <strong>400 万单</strong>。'
       ],
 
-      highlights: [
-        '总部浙江义乌 · 杭州设有分公司',
-        '业务覆盖东南亚、中亚、俄语区及全球市场',
-        '国内团队 80 余人 · 海外本土团队超百人',
-        '9 个市场部 · 6 个自建海外仓'
-      ],
-
       statCards: [
-        { value: 2020, suffix: '年', label: '公司成立',           plain: true },
-        { value: 80,   suffix: '+', label: '国内团队' },
-        { value: 100,  suffix: '+', label: '海外本土团队' },
-        { value: 400,  suffix: '万+', label: '年订单处理量' }
+        { icon: 'team',  value: '80+',      label: '创业团队' },
+        { icon: 'org',   value: '100+',     label: '超百人组织' },
+        { icon: 'dept',  value: '9',        label: '市场部' },
+        { icon: 'store', value: '6',        label: '自建海外仓' },
+        { icon: 'area',  value: '10000㎡+', label: '本土仓储面积' },
+        { icon: 'order', value: '400万+',   label: '年订单处理量' }
+      ]
+    },
+
+    /* ---------------------------------------------------------------- 全球市场布局 */
+    market: {
+      show: true,
+      id: 'market',
+      variant: 'plain',
+      eyebrow: 'GLOBAL PRESENCE',
+      title: ['全球市场布局'],
+      desc: '平台与站点：东南亚布局 Shopee / TikTok / Lazada，中亚与俄语区布局 Ozon / Wildberries / Kaspi，并探索 SHEIN / Temu 全球渠道；业务覆盖马来西亚、菲律宾、印尼、泰国、哈萨克斯坦、俄罗斯 6 国及跨境全球站。',
+      map: '图片素材/全球市场布局地图.png',
+      cards: [
+        { icon: '🌏', title: '东南亚平台', text: 'Shopee / TikTok / Lazada' },
+        { icon: '🌐', title: '中亚与俄语区', text: 'Ozon / Wildberries / Kaspi' },
+        { icon: '🚀', title: '全球渠道', text: '探索 SHEIN / Temu 全球渠道' },
+        { icon: '📍', title: '覆盖 6 国', text: '马来西亚、菲律宾、印尼、泰国、哈萨克斯坦、俄罗斯' }
+      ],
+      /* 坐标对应地图原图 2048 × 1152，origin 为东南亚多国中点 */
+      origin: { x: 1126, y: 829 },
+      markers: [
+        { name: '马来西亚', x: 890, y: 835, dx: -18, dy: 46 },
+        { name: '菲律宾',   x: 1120, y: 749, dx: 22,  dy: -34 },
+        { name: '印尼',     x: 1050, y: 933, dx: -10, dy: 46 },
+        { name: '泰国',     x: 875, y: 700, dx: -22, dy: -40 },
+        { name: '哈萨克斯坦', x: 581, y: 326, dx: -24, dy: -38 },
+        { name: '俄罗斯',   x: 956, y: 207, dx: 24,  dy: -34 }
       ]
     },
 
@@ -389,6 +409,7 @@ window.SITE_CONFIG = {
       modules: [
         {
           title: '新人培训',
+          excerpt: '从产品知识到业务流程，帮助每一位新伙伴快速融入团队。',
           dir: '图片素材/01 - 新人培训',
           images: [
             '微信图片_2026-12-08_161648_759.jpg',
@@ -398,6 +419,7 @@ window.SITE_CONFIG = {
         },
         {
           title: '莫干山团建',
+          excerpt: '走出办公室，在山野间凝聚共识，遇见更有默契的彼此。',
           dir: '图片素材/02 - 莫干山团建',
           images: [
             '微信图片_2026-12-08_161656_607.jpg',
@@ -407,6 +429,7 @@ window.SITE_CONFIG = {
         },
         {
           title: '趣味运动会',
+          excerpt: '在欢笑与协作中释放活力，让团队凝聚力悄悄升温。',
           dir: '图片素材/03 - 趣味运动会',
           images: [
             '微信图片_2026-12-08_161701_127.jpg',
@@ -416,6 +439,7 @@ window.SITE_CONFIG = {
         },
         {
           title: '中秋节',
+          excerpt: '一轮明月，一份心意，节日里的陪伴让海麦更有温度。',
           dir: '图片素材/04 - 中秋节',
           images: [
             '微信图片_2026-12-08_161705_597.jpg',
@@ -425,6 +449,7 @@ window.SITE_CONFIG = {
         },
         {
           title: '湖南女院领导参观公司',
+          excerpt: '交流人才培养与产业实践，在沟通中探索更多合作可能。',
           dir: '图片素材/05 - 湖南女院领导参观公司',
           images: [
             '微信图片_2026-12-08_161708_495.jpg',
@@ -434,6 +459,7 @@ window.SITE_CONFIG = {
         },
         {
           title: '爆品启动会',
+          excerpt: '聚焦新品与增长目标，共同见证每一个爆品的诞生时刻。',
           dir: '图片素材/06 - 爆品启动会',
           images: [
             '微信图片_2026-12-08_161712_783.jpg',
@@ -442,6 +468,7 @@ window.SITE_CONFIG = {
         },
         {
           title: '运营培训',
+          excerpt: '沉淀一线实战经验，让方法论在分享中不断迭代。',
           dir: '图片素材/07 - 运营培训',
           images: [
             '微信图片_2026-12-08_161715_655.jpg',
@@ -450,6 +477,7 @@ window.SITE_CONFIG = {
         },
         {
           title: '校招',
+          excerpt: '走进校园遇见年轻力量，为梦想开启新的起点。',
           dir: '图片素材/08 - 校招',
           images: [
             '微信图片_2026-12-08_161718_719.jpg',

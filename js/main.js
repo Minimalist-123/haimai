@@ -57,6 +57,16 @@
     ink: '--ink', text: '--text', muted: '--muted', line: '--line'
   };
 
+  /* 关于海麦统计卡片的线性图标（与参考风格一致） */
+  const STAT_ICONS = {
+    team:  '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zm7 .5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM3.8 18.5c0-2.6 2.4-4 4.7-4s4.7 1.4 4.7 4V20H3.8v-1.5zm11.1 1.5v-1.4c0-1.9 1.2-3.1 3-3.5a4.2 4.2 0 0 0-1.1-2.8c2.3.2 4.4 1.5 4.4 3.5V20h-6.3z"/>',
+    org:   '<path fill="currentColor" d="M2 21V11l6 3.6V11l6 3.6V6h2V3h3v3h-2v15H2zm6.5-4h3v3h-3v-3zm7 0h3v3h-3v-3z"/>',
+    dept:  '<path fill="currentColor" d="M3 17l6-6 4 4 6.5-6.5.9 1.4L13 16l-4-4-4.6 4.6L3 17zM3 20h18v2H3v-2z"/>',
+    store: '<path fill="currentColor" d="M12 2 1 7l11 5 9-4.1V15h2V7L12 2zM5 11.6V16c0 1.7 3.1 3.5 7 3.5s7-1.8 7-3.5v-4.4l-7 3.2-7-3.2z"/>',
+    area:  '<path fill="currentColor" d="M3 3h8v2H5v6H3V3zm10 0h8v8h-2V5h-6V3zM3 13h2v6h6v2H3v-8zm16 0h2v8h-8v-2h6v-6zM7 7h10v10H7V7z"/>',
+    order: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+  };
+
   /* #rrggbb → "r,g,b"，供 rgba() 半透明场景使用 */
   function hexToRgbTriplet(hex) {
     const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(String(hex).trim());
@@ -170,7 +180,12 @@
 
   function applyHeadMeta() {
     const site = CFG.site || {};
-    if (site.name) document.title = site.name + ' | ' + (site.slogan || '官网');
+    const pageTitle = document.body.getAttribute('data-page-title');
+    if (site.name) {
+      document.title = pageTitle
+        ? pageTitle + ' | ' + site.name
+        : site.name + ' | ' + (site.slogan || '官网');
+    }
 
     const setMeta = function (attr, key, value) {
       if (!value) return;
@@ -202,9 +217,10 @@
     const cta   = $('#navCta');
     const site  = CFG.site || {};
     const nav   = CFG.nav || {};
+    const subpage = document.body.getAttribute('data-page') === 'about';
 
     if (brand && site.logo) {
-      brand.href = '#home';
+      brand.href = subpage ? 'index.html' : '#home';
       const img = new Image();
       img.src = site.logo;
       img.className = 'brand-logo';
@@ -218,7 +234,15 @@
     }
 
     if (links) {
-      (nav.items || []).forEach(function (item) {
+      const items = subpage
+        ? [
+            { text: '首页',     href: 'index.html' },
+            { text: '关于海麦', href: 'index.html#about' },
+            { text: '精彩瞬间', href: 'index.html#gallery' },
+            { text: '联系我们', href: 'index.html#contact' }
+          ]
+        : (nav.items || []);
+      items.forEach(function (item) {
         const a = el('a', 'nav-link', item.text);
         a.href = item.href;
         links.appendChild(a);
@@ -396,38 +420,124 @@
     const box = makeSection(cfg);
     box.container.appendChild(sectionHead(cfg));
 
-    const wrap = el('div', 'about-wrap');
+    /* 左侧介绍视频，右侧介绍文字 */
+    const layout = el('div', 'about-layout');
+
+    const media = el('div', 'about-media');
+    if (cfg.video) {
+      const video = document.createElement('video');
+      video.className = 'about-video';
+      video.controls = true;
+      video.preload = 'metadata';
+      video.playsInline = true;
+      video.setAttribute('playsinline', '');
+      video.setAttribute('aria-label', '关于海麦介绍视频');
+      video.src = imageUrl(cfg.video);
+      media.appendChild(video);
+    }
+    layout.appendChild(reveal(media));
 
     const text = el('div', 'about-text');
     (cfg.paragraphs || []).forEach(function (p, i) {
       text.appendChild(el('p', i === 0 ? 'lead' : '', p));
     });
-
-    if (cfg.highlights && cfg.highlights.length) {
-      const ul = el('ul', 'about-list');
-      cfg.highlights.forEach(function (item) {
-        const li = el('li');
-        li.appendChild(el('i', 'ico-check'));
-        li.appendChild(el('span', '', item));
-        ul.appendChild(li);
-      });
-      text.appendChild(ul);
+    if (cfg.moreLink) {
+      const more = el('a', 'btn about-more', cfg.moreLink.text || '了解更多');
+      more.href = cfg.moreLink.href || '#';
+      text.appendChild(more);
     }
-    wrap.appendChild(reveal(text));
+    layout.appendChild(reveal(text));
+    box.container.appendChild(layout);
 
+    /* 文字下方：图标 + 数字 + 标签的统计卡片 */
     if (cfg.statCards && cfg.statCards.length) {
-      const cards = el('div', 'about-cards');
+      const cards = el('div', 'about-stats');
       cfg.statCards.forEach(function (item) {
-        const card = el('div', 'glass-card stat-card');
-        const num = el('div', 'stat-card-num');
-        num.appendChild(numberNode(item));
-        card.appendChild(num);
-        card.appendChild(el('div', 'stat-card-label', item.label || ''));
-        cards.appendChild(card);
+        const card = el('div', 'about-stat');
+        const icon = el('span', 'about-stat-icon');
+        icon.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+          (STAT_ICONS[item.icon] || STAT_ICONS.team) + '</svg>';
+        card.appendChild(icon);
+        card.appendChild(el('p', 'about-stat-v', item.value || ''));
+        card.appendChild(el('p', 'about-stat-l', item.label || ''));
+        cards.appendChild(reveal(card));
       });
-      wrap.appendChild(reveal(cards));
+      box.container.appendChild(cards);
     }
 
+    return box.section;
+  }
+
+  function renderMarket(cfg) {
+    const box = makeSection(cfg);
+    box.container.appendChild(sectionHead(cfg));
+
+    const wrap = el('div', 'market-wrap');
+
+    const cards = el('div', 'market-cards');
+    (cfg.cards || []).forEach(function (item) {
+      const card = el('div', 'market-card');
+      card.appendChild(el('span', 'market-card-icon', item.icon || ''));
+      card.appendChild(el('h3', '', item.title || ''));
+      card.appendChild(el('p', '', item.text || ''));
+      cards.appendChild(reveal(card));
+    });
+    wrap.appendChild(cards);
+
+    const map = el('div', 'market-map');
+    const canvas = el('div', 'market-map-canvas');
+    const img = document.createElement('img');
+    img.className = 'market-map-img';
+    img.src = imageUrl(cfg.map);
+    img.alt = '全球市场分布图';
+    canvas.appendChild(img);
+
+    const origin = cfg.origin || { x: 1126, y: 829 };
+    const markers = cfg.markers || [];
+    const W = 2048, H = 1152;
+
+    let svg = '<svg class="market-arrows" viewBox="0 0 ' + W + ' ' + H + '" ' +
+      'preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+      '<defs><marker id="marketArrowHead" markerWidth="10" markerHeight="10" refX="8" refY="3" ' +
+      'orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="currentColor"></path></marker></defs>' +
+      '<circle class="market-origin-ring" cx="' + origin.x + '" cy="' + origin.y + '" r="16"></circle>' +
+      '<circle class="market-origin-dot" cx="' + origin.x + '" cy="' + origin.y + '" r="6"></circle>';
+
+    markers.forEach(function (m, i) {
+      const len = Math.sqrt(Math.pow(m.x - origin.x, 2) + Math.pow(m.y - origin.y, 2));
+      svg += '<line class="market-arrow" style="--len:' + len.toFixed(1) + ';--delay:' + (i * 0.16).toFixed(2) + 's" ' +
+        'x1="' + origin.x + '" y1="' + origin.y + '" x2="' + m.x + '" y2="' + m.y + '" ' +
+        'marker-end="url(#marketArrowHead)"></line>';
+    });
+    svg += '</svg>';
+
+    const arrows = el('div', 'market-arrows-wrap');
+    arrows.innerHTML = svg;
+    canvas.appendChild(arrows);
+
+    const originLabel = el('span', 'market-origin-label', '东南亚运营中枢');
+    originLabel.style.left = (origin.x / W * 100) + '%';
+    originLabel.style.top = (origin.y / H * 100) + '%';
+    canvas.appendChild(originLabel);
+
+    markers.forEach(function (m, i) {
+      const dot = el('span', 'market-dot');
+      dot.style.left = (m.x / W * 100) + '%';
+      dot.style.top = (m.y / H * 100) + '%';
+      dot.style.animationDelay = (0.2 + i * 0.16).toFixed(2) + 's';
+      canvas.appendChild(dot);
+
+      const label = el('div', 'market-label');
+      label.innerHTML = '<strong>' + m.name + '</strong>';
+      // label.innerHTML = '<strong>' + m.name + '</strong><em>业务覆盖</em>';
+      label.style.left = ((m.x + (m.dx || 0)) / W * 100) + '%';
+      label.style.top = ((m.y + (m.dy || 0)) / H * 100) + '%';
+      label.style.animationDelay = (0.45 + i * 0.16).toFixed(2) + 's';
+      canvas.appendChild(label);
+    });
+
+    map.appendChild(canvas);
+    wrap.appendChild(map);
     box.container.appendChild(wrap);
     return box.section;
   }
@@ -648,74 +758,116 @@
 
   /* 图片素材路径含中文和空格，逐段编码后再交给浏览器请求 */
   function imageUrl(dir, name) {
-    return String(dir).split('/').map(function (part) {
+    const base = String(dir).split('/').map(function (part) {
       return encodeURIComponent(part);
-    }).join('/') + '/' + encodeURIComponent(name);
+    }).join('/');
+    return name === undefined ? base : base + '/' + encodeURIComponent(name);
   }
 
   function renderGallery(cfg) {
     const box = makeSection(cfg);
     box.container.appendChild(sectionHead(cfg));
 
-    const grid = el('div', 'gallery-card-grid');
-    const pending = [];   // { el, start }，尚未进入加载范围的活动卡片
+    const carousel = el('div', 'gallery-carousel');
+    const viewport = el('div', 'gallery-carousel-viewport');
+    const track = el('div', 'gallery-carousel-track');
+    const modules = (cfg.modules || []).filter(function (m) { return (m.images || []).length; });
 
-    (cfg.modules || []).forEach(function (mod, mi) {
-      const images = mod.images || [];
-      if (!images.length) return;
-
-      const id = String(mi + 1).padStart(2, '0');
+    modules.forEach(function (mod, mi) {
+      const images = mod.images;
+      const id = String(cfg.modules.indexOf(mod) + 1).padStart(2, '0');
       const card = el('a', 'gallery-card');
       card.href = 'gallery.html?id=' + encodeURIComponent(id);
       card.setAttribute('aria-label', '查看' + (mod.title || '活动') + '的全部图片');
 
-      /* 半透明首图：先占位，进入视口后才开始下载 */
-      const bg = el('div', 'gallery-card-bg');
+      const media = el('div', 'gallery-card-media');
       const img = document.createElement('img');
-      img.alt = '';
+      img.alt = mod.title || '';
       img.decoding = 'async';
       img.dataset.src = imageUrl(mod.dir, images[0]);
-      bg.appendChild(img);
-      card.appendChild(bg);
+      media.appendChild(img);
+      media.insertAdjacentHTML('beforeend',
+        '<span class="gallery-card-ph"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+        '<path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm2 4v2h12V8H6zm0 4v2h8v-2H6z"></path>' +
+        '</svg></span>');
+      card.appendChild(media);
 
-      const overlay = el('div', 'gallery-card-overlay');
-      overlay.appendChild(el('span', 'gallery-card-index', id));
-      overlay.appendChild(el('h3', '', mod.title || ''));
-      overlay.appendChild(el('span', 'gallery-card-action', '查看图集 →'));
-      card.appendChild(overlay);
+      const body = el('div', 'gallery-card-body');
+      const meta = el('p', 'gallery-card-meta');
+      meta.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+        '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>' +
+        '<path d="M12 7v5l3.2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>' +
+        '<span>团队纪实</span>';
+      body.appendChild(meta);
+      body.appendChild(el('h3', 'gallery-card-name', mod.title || ''));
+      body.appendChild(el('p', 'gallery-card-abs', mod.excerpt || '记录海麦人的日常，点击查看更多精彩图片。'));
+      body.appendChild(el('span', 'gallery-card-read', '查看图集 →'));
+      card.appendChild(body);
+      track.appendChild(reveal(card));
 
-      grid.appendChild(reveal(card));
-
-      let started = false;
-      function start() {
-        if (started) return;
-        started = true;
-        img.onload = img.onerror = function () { bg.classList.add('loaded'); };
-        img.src = img.dataset.src;
+      /* 首图先加载，其余图片等它加载完成后再逐张启用 */
+      if (mi === 0) {
+        img.dataset.first = '1';
+      } else {
+        img.dataset.lazy = '1';
+        img.loading = 'lazy';
       }
-      if (mi === 0) start();
-      else pending.push({ el: card, start: start });
     });
 
-    /* 用滚动位置判断而不是单纯 IntersectionObserver：
-       即使用户快速滑过某张卡片，也能在它离开视口后发现并启动加载。 */
-    function checkPending() {
-      for (let i = pending.length - 1; i >= 0; i--) {
-        if (pending[i].el.getBoundingClientRect().top < window.innerHeight + 300) {
-          pending[i].start();
-          pending.splice(i, 1);
-        }
-      }
-      if (!pending.length) {
-        window.removeEventListener('scroll', checkPending);
-        window.removeEventListener('resize', checkPending);
-      }
-    }
-    window.addEventListener('scroll', checkPending, { passive: true });
-    window.addEventListener('resize', checkPending);
+    viewport.appendChild(track);
 
-    box.container.appendChild(grid);
-    requestAnimationFrame(checkPending);   // 等板块插入文档后再测量位置
+    const arrowSvg = function (d) {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" ' +
+        'stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg>';
+    };
+    const prev = el('button', 'gallery-carousel-nav prev', arrowSvg('M15 18l-6-6 6-6'));
+    prev.type = 'button';
+    prev.setAttribute('aria-label', '上一组活动');
+    const next = el('button', 'gallery-carousel-nav next', arrowSvg('M9 18l6-6-6-6'));
+    next.type = 'button';
+    next.setAttribute('aria-label', '下一组活动');
+
+    carousel.appendChild(prev);
+    carousel.appendChild(viewport);
+    carousel.appendChild(next);
+    box.container.appendChild(carousel);
+
+    /* 第一张加载完成后，才让其余卡片图片开始加载 */
+    const firstImg = $('img[data-first]', track);
+    if (firstImg) {
+      firstImg.onload = firstImg.onerror = function () {
+        firstImg.parentNode.classList.add('loaded');
+        $$('img[data-lazy]', track).forEach(function (img) {
+          img.onload = function () { img.parentNode.classList.add('loaded'); };
+          img.onerror = function () { img.parentNode.classList.add('loaded', 'failed'); };
+          img.src = img.dataset.src;
+          delete img.dataset.lazy;
+        });
+      };
+      firstImg.src = firstImg.dataset.src;
+    }
+
+    /* 手动左右切换，默认不自动播放 */
+    function step(dir) {
+      const first = $('.gallery-card', track);
+      if (!first) return;
+      const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 22;
+      viewport.scrollBy({
+        left: dir * (first.getBoundingClientRect().width + gap),
+        behavior: reduced ? 'auto' : 'smooth'
+      });
+    }
+    function updateNav() {
+      const max = track.scrollWidth - viewport.clientWidth;
+      prev.disabled = viewport.scrollLeft <= 2;
+      next.disabled = viewport.scrollLeft >= max - 2;
+    }
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
+    viewport.addEventListener('scroll', updateNav, { passive: true });
+    window.addEventListener('resize', updateNav);
+    requestAnimationFrame(updateNav);
+
     return box.section;
   }
 
@@ -755,6 +907,7 @@
 
   const RENDERERS = {
     about: renderAbout,
+    market: renderMarket,
     business: renderBusiness,
     global: renderGlobal,
     advantage: renderAdvantage,
@@ -766,10 +919,10 @@
     contact: renderContact
   };
 
-  function renderSections() {
+  function renderSections(order) {
     const app = $('#app');
     if (!app) return;
-    (CFG.sectionOrder || Object.keys(CFG.sections || {})).forEach(function (key) {
+    (order || CFG.sectionOrder || Object.keys(CFG.sections || {})).forEach(function (key) {
       const cfg = (CFG.sections || {})[key];
       if (!cfg || cfg.show === false) return;
       const fn = RENDERERS[key];
@@ -1428,11 +1581,14 @@
    *  启动
    * ==================================================================== */
   function boot() {
+    const page = document.body.getAttribute('data-page') || 'home';
     initTheme();
     applyHeadMeta();
     renderNav();
-    renderHero();
-    renderSections();
+    if (page === 'home') renderHero();
+    renderSections(page === 'about'
+      ? ['business', 'culture', 'advantage', 'milestones']
+      : undefined);
     renderFooter();
     watchInjectedJunk(); // 尽早移除平台注入的无用元素
 
@@ -1443,7 +1599,7 @@
     initFloatButtons();
 
     // 背景图：探测到第一张就立刻开始加载，其余的在后台继续探测
-    initHeroBackground();
+    if (page === 'home') initHeroBackground();
   }
 
   if (document.readyState === 'loading') {
