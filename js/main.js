@@ -515,7 +515,7 @@
     arrows.innerHTML = svg;
     canvas.appendChild(arrows);
 
-    const originLabel = el('span', 'market-origin-label', '东南亚运营中枢');
+    const originLabel = el('span', 'market-origin-label', '中国');
     originLabel.style.left = (origin.x / W * 100) + '%';
     originLabel.style.top = (origin.y / H * 100) + '%';
     canvas.appendChild(originLabel);
